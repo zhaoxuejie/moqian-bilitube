@@ -9,6 +9,10 @@
 
 ### Added
 
+- 品牌与设计资产文档 `docs/brand/`：品牌定位与语气、设计令牌、组件规格、物料清单
+- Logo 独立物料与 favicon 套件 `docs/assets/brand/logo/`
+- 设计探索归档 `docs/assets/brand/previews/`，原型源码 `previews/sage/` 纳入版本管理
+
 ### Changed
 
 ### Fixed

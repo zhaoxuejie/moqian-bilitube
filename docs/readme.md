@@ -11,6 +11,7 @@
 - `stage-prompts.md`：分阶段指令模板，基座prompt之后追加，切换PRD/架构/接口/任务/开发等阶段
 - `source-feasibility-spike.md`：V2EX × B站社区共识路线的可行性实测报告（该路线已放弃，保留作决策依据）
 - `bilibili-api-probe.md`：B站接口可用性、限速与登录态依赖的探测记录
+- `brand/`：品牌与设计资产规格（定位、令牌、组件、物料清单）
 - `archive/`：冻结快照目录，仅存放MAJOR版本归档包，归档后只读，不再修改
 - `tasks/`：可执行任务卡目录
 

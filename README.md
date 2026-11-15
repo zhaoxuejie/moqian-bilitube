@@ -8,7 +8,7 @@
 
 少一点寻找，多一点收获。把时间留给值得看的 AI 视频。
 
-[在线站点](https://www.51bilitube.com) · [问题反馈](https://github.com/zhaoxuejie/moqian-bilitube/issues) · [设计决策](docs/architecture.md)
+[在线站点](https://www.51bilitube.com) · [问题反馈](https://github.com/zhaoxuejie/moqian-bilitube/issues) · [设计决策](docs/architecture.md) · [品牌与设计](docs/brand/readme.md)
 
 [![CI](https://github.com/zhaoxuejie/moqian-bilitube/actions/workflows/ci.yml/badge.svg)](https://github.com/zhaoxuejie/moqian-bilitube/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zhaoxuejie/moqian-bilitube?color=2f7a55)](https://github.com/zhaoxuejie/moqian-bilitube/releases)

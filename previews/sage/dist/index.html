@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <title>BiliTube · 四套视觉方案</title>
+  <link rel="stylesheet" href="./theme.css?v=2" />
+  <!-- 独立静态原型使用 Tailwind 浏览器版，方便直接打开预览。 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme inline {
+      --color-page: var(--page);
+      --color-surface: var(--surface);
+      --color-brand-soft: var(--brand-soft);
+      --color-brand-tint: var(--brand-tint);
+      --color-brand: var(--brand);
+      --color-brand-deep: var(--brand-deep);
+      --color-accent-soft: var(--accent-soft);
+      --color-accent: var(--accent);
+      --color-ink: var(--ink);
+      --color-muted: var(--muted);
+      --color-line: var(--line);
+    }
+  </style>
+  <script src="./videos.js" defer></script>
+  <script src="./preview.js?v=2" defer></script>
+</head>
+<body data-scheme="sage" data-layout="editorial">
+  <!-- 方案选择属于原型工具，颜色保持中性，避免影响页面配色判断。 -->
+  <section class="preview-selector" aria-label="视觉方案选择">
+    <div class="shell">
+      <div class="selector-heading"><span>选一个你喜欢的方向</span><span class="selector-note">同一批内容，四种观看方式</span></div>
+      <div class="scheme-options" id="scheme-options">
+        <button type="button" data-scheme="sage" aria-pressed="true"><span class="scheme-dot dot-sage" aria-hidden="true"></span><span><b>A · 鼠尾草绿</b><small>疏朗编辑式 · 原方案</small></span></button>
+        <button type="button" data-scheme="blue" aria-pressed="false"><span class="scheme-dot dot-blue" aria-hidden="true"></span><span><b>B · 雾蓝灰</b><small>侧栏目录式 · 理性清晰</small></span></button>
+        <button type="button" data-scheme="oat" aria-pressed="false"><span class="scheme-dot dot-oat" aria-hidden="true"></span><span><b>C · 燕麦米</b><small>纵向阅读式 · 温暖从容</small></span></button>
+        <button type="button" data-scheme="plum" aria-pressed="false"><span class="scheme-dot dot-plum" aria-hidden="true"></span><span><b>D · 灰紫</b><small>首屏大图式 · 安静精致</small></span></button>
+      </div>
+      <div class="selector-settings">
+        <p id="scheme-description" aria-live="polite">暖白与鼠尾草绿，左右分栏首屏搭配三列内容网格。</p>
+        <label>自由组合布局<select id="layout-choice" aria-label="自由组合布局"><option value="editorial">A · 疏朗编辑式</option><option value="library">B · 侧栏目录式</option><option value="reading">C · 纵向阅读式</option><option value="spotlight">D · 首屏大图式</option></select></label>
+      </div>
+    </div>
+  </section>
+  <header class="shell flex min-h-24 items-center justify-between gap-6 border-b border-line">
+    <a href="#" class="flex items-center gap-3" aria-label="BiliTube 首页">
+      <svg class="shrink-0 text-brand" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="preview-tv-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect width="32" height="32" fill="white"/>
+            <rect x="6.8" y="11.3" width="18.4" height="11.6" rx="3.1" fill="black"/>
+            <path d="M13.9 11.9 10.1 7.7M17.6 11.9 20.8 8.6M11.3 22.2v1.6m9.4-1.6v1.6" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+          </mask>
+        </defs>
+        <rect width="32" height="32" rx="7" fill="currentColor" mask="url(#preview-tv-silhouette)"/>
+        <circle cx="12.6" cy="17" r="1.3" fill="currentColor"/>
+        <circle cx="19.4" cy="17" r="1.3" fill="currentColor"/>
+      </svg>
+      <span class="text-xl font-semibold tracking-tight">BiliTube<span class="ml-3 hidden text-xs font-normal tracking-normal text-muted sm:inline">AI 视频精选</span></span>
+    </a>
+    <nav class="flex items-center gap-8 text-sm" aria-label="主导航">
+      <a href="#discover" class="text-brand hover:text-brand-deep">发现</a>
+      <a href="#method" class="hidden text-muted hover:text-ink sm:inline">筛选方法</a>
+      <a href="#palette" class="text-muted hover:text-ink">配色预览</a>
+    </nav>
+  </header>
+
+  <main id="page-main">
+    <section id="intro" class="shell grid gap-10 pb-14 pt-14 md:grid-cols-[1.65fr_1fr] md:gap-20 md:pb-16 md:pt-20">
+      <div class="hero-copy">
+        <p class="hero-caption mb-5 flex items-center gap-3 text-[11px] tracking-[0.18em] text-brand"><span class="h-px w-6 bg-brand" aria-hidden="true"></span>少一点寻找，多一点收获</p>
+        <h1 class="text-[34px] font-medium leading-[1.4] tracking-tight sm:text-[46px]">把时间留给<br /><span class="text-brand">值得看的</span> <span class="whitespace-nowrap">AI 视频。</span></h1>
+        <p class="hero-description mt-6 max-w-lg text-[15px] leading-7 text-muted">从入门原理到工程实战，找到适合你的下一课。<br class="hidden sm:block" />每一条推荐，都附上观看理由与学习建议。</p>
+        <div class="hero-actions mt-8 flex flex-wrap items-center gap-5">
+          <a href="#discover" class="inline-flex items-center gap-7 rounded-md bg-brand px-5 py-3 text-sm text-surface hover:bg-brand-deep">探索精选 <span aria-hidden="true">↗</span></a>
+          <span class="text-xs text-muted">按质量筛选 · 带着问题学习</span>
+        </div>
+      </div>
+      <aside class="hero-aside self-center rounded-lg bg-brand-soft px-7 py-8 md:px-8" aria-label="内容收录概况">
+        <p class="text-[11px] tracking-[0.16em] text-brand">一个更安静的学习入口</p>
+        <p class="mt-4 text-lg font-medium leading-8">好内容，值得被看见。<br />你的注意力，也值得被珍惜。</p>
+        <div class="hero-metrics mt-7 grid grid-cols-2 gap-6 border-t border-line pt-6">
+          <div><p class="text-3xl font-normal tracking-tight">1,360<span class="ml-1.5 text-xs text-muted">条</span></p><p class="mt-1 text-xs text-muted">通过筛选的视频</p></div>
+          <div><p class="text-3xl font-normal tracking-tight">80<span class="ml-1.5 text-xs text-muted">个</span></p><p class="mt-1 text-xs text-muted">值得探索的主题</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="shell pb-20" id="discover">
+      <div class="discovery-heading flex flex-col gap-6 border-t border-line pt-9 md:flex-row md:items-center md:justify-between">
+        <div><h2 class="text-2xl font-medium tracking-tight">发现下一份灵感</h2><p class="mt-2 text-sm text-muted">循着兴趣，找到值得深入的内容。</p></div>
+        <label class="flex w-full items-center gap-3 rounded-md border border-line bg-surface px-4 py-3 md:w-80">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="shrink-0 text-muted" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="search" type="search" placeholder="搜索主题、视频或 UP 主" aria-label="搜索预览视频" class="min-w-0 w-full bg-transparent text-sm text-ink placeholder:text-muted" />
+        </label>
+      </div>
+      <div class="discovery-filters mb-8 mt-7 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-1" id="topic-controls" aria-label="主题筛选">
+          <button type="button" class="topic" data-topic="" aria-pressed="true">全部精选</button>
+          <button type="button" class="topic" data-topic="Transformer" aria-pressed="false">Transformer</button>
+          <button type="button" class="topic" data-topic="LoRA" aria-pressed="false">LoRA 微调</button>
+          <button type="button" class="topic" data-topic="Agent" aria-pressed="false">Agent</button>
+          <button type="button" class="topic" data-topic="DeepSeek" aria-pressed="false">DeepSeek</button>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-muted">排序<select id="sort" class="rounded bg-transparent px-2 py-2 text-ink" aria-label="排序方式"><option value="total">综合推荐</option><option value="content">内容质量</option><option value="duration">时长最短</option></select></label>
+      </div>
+
+      <div id="feature"></div>
+      <div id="list-heading" class="mb-6 mt-10 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-base font-medium">值得花时间的内容</h2>
+        <p id="result-count" class="text-xs text-muted" aria-live="polite">预览选取 7 条真实视频</p>
+      </div>
+      <div id="video-grid" class="grid grid-cols-1 gap-x-8 gap-y-11 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="empty" hidden class="py-16 text-center"><h3 class="text-lg font-medium">没有找到相关内容</h3><p class="mt-2 text-sm text-muted">当前预览包含 7 条视频，试试其他主题。</p></div>
+    </section>
+
+    <section class="bg-brand-soft py-12" id="method">
+      <div class="shell grid gap-8 md:grid-cols-[1fr_2fr] md:gap-16">
+        <div><p class="text-[11px] tracking-[0.15em] text-brand">关于这份清单</p><h2 class="mt-3 text-2xl font-medium leading-relaxed">让每一次观看，<br />都更有收获。</h2></div>
+        <div class="grid gap-7 sm:grid-cols-3">
+          <div><span class="text-sm text-brand">01</span><h3 class="mb-2 mt-4 text-sm font-medium">先筛选，再推荐</h3><p class="text-xs leading-6 text-muted">从 3,652 条候选中，经过相关性与质量规则筛选。</p></div>
+          <div><span class="text-sm text-brand">02</span><h3 class="mb-2 mt-4 text-sm font-medium">看见内容价值</h3><p class="text-xs leading-6 text-muted">结合互动信号、简介与弹幕，生成内容判断和观看理由。</p></div>
+          <div><span class="text-sm text-brand">03</span><h3 class="mb-2 mt-4 text-sm font-medium">找到适合你的</h3><p class="text-xs leading-6 text-muted">了解适合人群与前置知识，再决定从哪一课开始。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="palette" class="shell py-10" aria-label="本次预览使用的配色">
+      <div class="flex flex-wrap items-center justify-between gap-6">
+        <div><p id="palette-title" class="text-sm font-medium">暖白 · 鼠尾草绿 · 雾蓝灰</p><p id="palette-subtitle" class="mt-1 text-xs text-muted">A · 疏朗编辑式 / 临时静态预览</p></div>
+        <div id="palette-swatches" class="flex flex-wrap gap-5 text-[11px] text-muted"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell flex flex-wrap items-center justify-between gap-3 border-t border-line py-6 text-xs text-muted"><p>BiliTube · 把时间留给值得看的内容</p><p>视频来自 B 站 · 点击封面可观看原视频</p></footer>
+</body>
+</html>

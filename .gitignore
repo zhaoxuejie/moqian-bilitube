@@ -29,6 +29,11 @@ Thumbs.db
 # 临时文件
 *.bak
 
+# 设计探索原型：HTML/CSS/JS 源代码需要入库（docs/brand/ 引用其压缩截图），
+# 但原始 PNG 截图不入库，压缩后的版本在 docs/assets/brand/previews/
+!previews/sage/dist/
+previews/sage/dist/*.png
+
 # 本地数据与采集产物（仅忽略仓库根目录的 SQLite 与报告；
 # web/public/data 是 export 生成的站点快照，需要随仓库提交，否则新克隆无法构建站点）
 /data/

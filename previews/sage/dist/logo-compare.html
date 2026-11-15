@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiliTube · 导航标志对比</title>
+  <link rel="stylesheet" href="http://127.0.0.1:4173/_next/static/css/56ff9f70c385b951.css">
+  <style>
+    .logo-sheet { width: min(100% - 40px, 860px); margin: 48px auto; }
+    .logo-sheet .eyebrow { margin: 0; color: var(--accent); font-size: 11px; letter-spacing: .12em; }
+    .logo-sheet h1 { margin: 8px 0; font: 600 28px/1.4 var(--sans); }
+    .logo-sheet .intro { margin: 0 0 28px; color: var(--ink-3); }
+    .logo-example { margin-top: 20px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+    .logo-example h2 { margin: 0; padding: 12px 20px; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--line-soft); }
+    .logo-example .site-header { position: static; background: var(--paper); }
+    .logo-example .site-header .shell { padding-inline: 20px; }
+    .logo-notes { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin: 0; padding: 12px 20px; color: var(--ink-3); font-size: 12px; }
+    .logo-small { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .logo-link { display: inline-block; margin-top: 20px; color: var(--accent-ink); font-size: 13px; }
+    @media (max-width: 600px) { .logo-sheet { margin: 24px auto; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="bookmark-original" viewBox="0 0 32 32">
+      <path d="m11.9 9.3-3.3-5.5m11.5 5.5 3.3-5.5" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M9.5 8.5h13a4 4 0 0 1 4 4v15.8c0 1.2-1.1 1.7-2.1 1.2l-7.6-4a1.7 1.7 0 0 0-1.6 0l-7.6 4c-1 .5-2.1 0-2.1-1.2V12.5a4 4 0 0 1 4-4Zm4.7 5.6 7 3.8a.9.9 0 0 1 0 1.6l-7 3.8a.9.9 0 0 1-1.3-.8v-7.6a.9.9 0 0 1 1.3-.8Z" fill="var(--accent)" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="bookmark-wide" viewBox="0 0 32 32">
+      <path d="m12.1 9.6-2-3.5m9.8 3.5 2-3.5" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M8.5 9h15a5 5 0 0 1 5 5v10.8c0 1.1-1.1 1.8-2.1 1.4l-9.8-2.8a2.1 2.1 0 0 0-1.2 0l-9.8 2.8c-1 .4-2.1-.3-2.1-1.4V14a5 5 0 0 1 5-5Zm5.7 4.1 7 3.6a.9.9 0 0 1 0 1.6l-7 3.6a.9.9 0 0 1-1.3-.8v-7.2a.9.9 0 0 1 1.3-.8Z" fill="var(--accent)" fill-rule="evenodd"/>
+    </symbol>
+    <mask id="tv-silhouette" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+      <rect width="32" height="32" fill="white"/>
+      <rect x="6.8" y="11.3" width="18.4" height="11.6" rx="3.1" fill="black"/>
+      <path d="M13.9 11.9 10.1 7.7M17.6 11.9 20.8 8.6M11.3 22.2v1.6m9.4-1.6v1.6" fill="none" stroke="black" stroke-width="1.8" stroke-linecap="round"/>
+    </mask>
+    <symbol id="tv-tile" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="7" fill="var(--accent)" mask="url(#tv-silhouette)"/>
+      <circle cx="12.6" cy="17" r="1.3" fill="var(--accent)"/>
+      <circle cx="19.4" cy="17" r="1.3" fill="var(--accent)"/>
+    </symbol>
+  </svg>
+  <main class="logo-sheet">
+    <p class="eyebrow">BILITUBE / LOGO</p>
+    <h1>导航标志对比</h1>
+    <p class="intro">同样的绿色、字标与 32px 画布，直接比较三版轮廓。</p>
+
+    <section class="logo-example" aria-labelledby="original-title">
+      <h2 id="original-title">A · 现版书签小电视</h2>
+      <div class="site-header">
+        <div class="shell">
+          <div class="brand">
+            <svg class="logo" width="32" height="32" aria-hidden="true"><use href="#bookmark-original"/></svg>
+            <span class="brand-name">BiliTube</span><span class="brand-sub">AI 视频精选</span>
+          </div>
+          <div class="site-nav" aria-hidden="true"><span class="hide-sm">精选</span><span class="hide-sm">主题</span><span class="hide-sm">方法</span><span class="count">1,360 条 · 持续更新</span></div>
+        </div>
+      </div>
+      <p class="logo-notes"><span>较长的天线，书签缺口更深。</span><span class="logo-small"><svg width="16" height="16" aria-hidden="true"><use href="#bookmark-original"/></svg>16px 标签图标</span></p>
+    </section>
+
+    <section class="logo-example" aria-labelledby="wide-title">
+      <h2 id="wide-title">B · 宽版书签小电视</h2>
+      <div class="site-header">
+        <div class="shell">
+          <div class="brand">
+            <svg class="logo" width="32" height="32" aria-hidden="true"><use href="#bookmark-wide"/></svg>
+            <span class="brand-name">BiliTube</span><span class="brand-sub">AI 视频精选</span>
+          </div>
+          <div class="site-nav" aria-hidden="true"><span class="hide-sm">精选</span><span class="hide-sm">主题</span><span class="hide-sm">方法</span><span class="count">1,360 条 · 持续更新</span></div>
+        </div>
+      </div>
+      <p class="logo-notes"><span>屏幕加宽压矮，天线收短，缺口变浅。</span><span class="logo-small"><svg width="16" height="16" aria-hidden="true"><use href="#bookmark-wide"/></svg>16px 标签图标</span></p>
+    </section>
+
+    <section class="logo-example" id="tv-cutout" aria-labelledby="cutout-title">
+      <h2 id="cutout-title">C · 绿色方块里的小电视剪影</h2>
+      <div class="site-header">
+        <div class="shell">
+          <div class="brand">
+            <svg class="logo" width="32" height="32" aria-hidden="true"><use href="#tv-tile"/></svg>
+            <span class="brand-name">BiliTube</span><span class="brand-sub">AI 视频精选</span>
+          </div>
+          <div class="site-nav" aria-hidden="true"><span class="hide-sm">精选</span><span class="hide-sm">主题</span><span class="hide-sm">方法</span><span class="count">1,360 条 · 持续更新</span></div>
+        </div>
+      </div>
+      <p class="logo-notes"><span>绿色圆角方块，镂空小电视，配两颗圆点眼睛。</span><span class="logo-small"><svg width="16" height="16" aria-hidden="true"><use href="#tv-tile"/></svg>16px 标签图标</span></p>
+    </section>
+
+    <a class="logo-link" href="http://127.0.0.1:4173/">查看当前站点 ↗</a>
+  </main>
+</body>
+</html>
