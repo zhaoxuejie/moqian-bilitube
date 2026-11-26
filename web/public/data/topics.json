@@ -1,115 +1,123 @@
 [
   {
     "name": "RAG",
-    "count": 267
+    "count": 314
   },
   {
     "name": "向量数据库",
-    "count": 136
-  },
-  {
-    "name": "本地部署",
-    "count": 113
+    "count": 154
   },
   {
     "name": "Transformer",
-    "count": 95
+    "count": 116
   },
   {
-    "name": "DeepSeek",
-    "count": 95
-  },
-  {
-    "name": "知识图谱",
-    "count": 87
+    "name": "本地部署",
+    "count": 116
   },
   {
     "name": "Agent",
-    "count": 85
+    "count": 106
+  },
+  {
+    "name": "DeepSeek",
+    "count": 104
   },
   {
     "name": "提示词工程",
-    "count": 80
-  },
-  {
-    "name": "ComfyUI",
-    "count": 80
+    "count": 93
   },
   {
     "name": "SFT",
+    "count": 93
+  },
+  {
+    "name": "知识图谱",
+    "count": 90
+  },
+  {
+    "name": "强化学习",
+    "count": 86
+  },
+  {
+    "name": "ComfyUI",
+    "count": 84
+  },
+  {
+    "name": "vLLM",
+    "count": 84
+  },
+  {
+    "name": "AI Agent",
+    "count": 84
+  },
+  {
+    "name": "LoRA",
     "count": 73
   },
   {
     "name": "LangChain",
-    "count": 64
-  },
-  {
-    "name": "AI Agent",
-    "count": 63
-  },
-  {
-    "name": "强化学习",
-    "count": 63
-  },
-  {
-    "name": "LoRA",
-    "count": 59
+    "count": 68
   },
   {
     "name": "工作流",
-    "count": 58
+    "count": 65
+  },
+  {
+    "name": "推理加速",
+    "count": 63
   },
   {
     "name": "Stable Diffusion",
     "count": 58
   },
   {
-    "name": "vLLM",
-    "count": 58
-  },
-  {
-    "name": "推理加速",
+    "name": "MCP",
     "count": 54
   },
   {
-    "name": "MCP",
-    "count": 48
-  },
-  {
     "name": "大模型",
-    "count": 44
-  },
-  {
-    "name": "Ollama",
-    "count": 43
-  },
-  {
-    "name": "AI绘画",
-    "count": 43
+    "count": 49
   },
   {
     "name": "深度学习",
-    "count": 42
+    "count": 48
+  },
+  {
+    "name": "KV Cache",
+    "count": 47
   },
   {
     "name": "RLHF",
-    "count": 42
+    "count": 46
+  },
+  {
+    "name": "AI绘画",
+    "count": 45
+  },
+  {
+    "name": "Ollama",
+    "count": 44
   },
   {
     "name": "大模型应用",
+    "count": 44
+  },
+  {
+    "name": "模型微调",
+    "count": 42
+  },
+  {
+    "name": "知识库",
     "count": 40
+  },
+  {
+    "name": "提示词",
+    "count": 39
   },
   {
     "name": "LoRA训练",
     "count": 37
-  },
-  {
-    "name": "模型微调",
-    "count": 37
-  },
-  {
-    "name": "提示词",
-    "count": 36
   },
   {
     "name": "图生视频",
@@ -120,119 +128,147 @@
     "count": 36
   },
   {
-    "name": "多模态",
-    "count": 35
-  },
-  {
     "name": "开源模型",
     "count": 35
   },
   {
-    "name": "知识库",
+    "name": "注意力机制",
+    "count": 34
+  },
+  {
+    "name": "多模态",
     "count": 34
   },
   {
     "name": "Milvus",
-    "count": 32
-  },
-  {
-    "name": "注意力机制",
-    "count": 30
+    "count": 34
   },
   {
     "name": "大模型微调",
+    "count": 32
+  },
+  {
+    "name": "智能体",
+    "count": 32
+  },
+  {
+    "name": "神经网络",
+    "count": 30
+  },
+  {
+    "name": "Claude Code",
+    "count": 30
+  },
+  {
+    "name": "向量检索",
+    "count": 30
+  },
+  {
+    "name": "推理优化",
+    "count": 30
+  },
+  {
+    "name": "模型部署",
+    "count": 30
+  },
+  {
+    "name": "量化",
     "count": 29
   },
   {
     "name": "DPO",
+    "count": 29
+  },
+  {
+    "name": "微调",
+    "count": 29
+  },
+  {
+    "name": "AI编程",
     "count": 28
   },
   {
-    "name": "KV Cache",
-    "count": 26
+    "name": "LoRA微调",
+    "count": 28
   },
   {
-    "name": "Claude Code",
-    "count": 26
+    "name": "LLM",
+    "count": 28
+  },
+  {
+    "name": "论文精读",
+    "count": 27
+  },
+  {
+    "name": "豆包",
+    "count": 27
   },
   {
     "name": "AI视频生成",
     "count": 26
   },
   {
-    "name": "智能体",
+    "name": "机器学习",
     "count": 26
   },
   {
-    "name": "神经网络",
+    "name": "Embedding",
     "count": 25
-  },
-  {
-    "name": "量化",
-    "count": 25
-  },
-  {
-    "name": "LLM",
-    "count": 25
-  },
-  {
-    "name": "模型部署",
-    "count": 25
-  },
-  {
-    "name": "微调",
-    "count": 25
-  },
-  {
-    "name": "机器学习",
-    "count": 24
-  },
-  {
-    "name": "论文精读",
-    "count": 23
-  },
-  {
-    "name": "AI编程",
-    "count": 23
-  },
-  {
-    "name": "LoRA微调",
-    "count": 23
   },
   {
     "name": "Python",
+    "count": 25
+  },
+  {
+    "name": "大模型训练",
+    "count": 24
+  },
+  {
+    "name": "工具调用",
     "count": 23
   },
   {
     "name": "PyTorch",
-    "count": 22
+    "count": 23
   },
   {
-    "name": "向量检索",
-    "count": 22
-  },
-  {
-    "name": "大模型训练",
-    "count": 22
-  },
-  {
-    "name": "文生图",
-    "count": 21
-  },
-  {
-    "name": "Embedding",
-    "count": 21
+    "name": "PagedAttention",
+    "count": 23
   },
   {
     "name": "预训练",
-    "count": 20
+    "count": 23
   },
   {
-    "name": "推理优化",
-    "count": 20
+    "name": "文生图",
+    "count": 22
+  },
+  {
+    "name": "PPO",
+    "count": 22
   },
   {
     "name": "ChatGPT",
+    "count": 22
+  },
+  {
+    "name": "检索增强",
+    "count": 21
+  },
+  {
+    "name": "学习路线",
+    "count": 20
+  },
+  {
+    "name": "Dify",
+    "count": 20
+  },
+  {
+    "name": "视频生成",
+    "count": 20
+  },
+  {
+    "name": "吴恩达",
     "count": 20
   },
   {
@@ -244,79 +280,43 @@
     "count": 19
   },
   {
-    "name": "PPO",
+    "name": "后训练",
     "count": 19
   },
   {
-    "name": "吴恩达",
+    "name": "大模型入门",
     "count": 19
+  },
+  {
+    "name": "整合包",
+    "count": 18
+  },
+  {
+    "name": "AI智能体",
+    "count": 18
+  },
+  {
+    "name": "面试",
+    "count": 18
+  },
+  {
+    "name": "显存优化",
+    "count": 18
   },
   {
     "name": "量化交易",
     "count": 18
   },
   {
-    "name": "扩散模型",
+    "name": "LangGraph",
     "count": 17
-  },
-  {
-    "name": "学习路线",
-    "count": 17
-  },
-  {
-    "name": "Dify",
-    "count": 17
-  },
-  {
-    "name": "整合包",
-    "count": 17
-  },
-  {
-    "name": "检索增强",
-    "count": 17
-  },
-  {
-    "name": "大模型入门",
-    "count": 17
-  },
-  {
-    "name": "DeepSeek-R1",
-    "count": 16
-  },
-  {
-    "name": "工具调用",
-    "count": 16
   },
   {
     "name": "环境配置",
-    "count": 16
+    "count": 17
   },
   {
     "name": "开源项目",
-    "count": 16
-  },
-  {
-    "name": "后训练",
-    "count": 16
-  },
-  {
-    "name": "项目实战",
-    "count": 16
-  },
-  {
-    "name": "视频生成",
-    "count": 15
-  },
-  {
-    "name": "开源大模型",
-    "count": 15
-  },
-  {
-    "name": "提示工程",
-    "count": 15
-  },
-  {
-    "name": "Coze",
-    "count": 14
+    "count": 17
   }
 ]
