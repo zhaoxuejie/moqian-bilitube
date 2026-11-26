@@ -138,6 +138,7 @@ def _make_client(config: Config, logger):
         rate_limit_rps=config.rate_limit_rps,
         timeout=config.request_timeout,
         sessdata=config.bili_sessdata,
+        buvid_cache=config.data_dir / ".buvid.json",
     )
 
     if client.warmup():

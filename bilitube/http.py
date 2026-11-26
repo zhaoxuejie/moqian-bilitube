@@ -11,9 +11,11 @@
 from __future__ import annotations
 
 import html
+import json
 import re
 import time
 import zlib
+from pathlib import Path
 from typing import Any, Callable
 
 import httpx
@@ -50,6 +52,7 @@ class BiliClient:
         rate_limit_rps: float = 1.5,
         timeout: float = 20.0,
         sessdata: str | None = None,
+        buvid_cache: Path | None = None,
         max_attempts: int = 3,
         abort_threshold: float = 0.05,
         sleeper: Callable[[float], None] = time.sleep,
@@ -64,6 +67,7 @@ class BiliClient:
         self._last_call: float | None = None
         self._sessdata = sessdata
         self._buvid: dict[str, str] = {}
+        self._buvid_cache = buvid_cache
         self._client = client or httpx.Client(
             timeout=timeout,
             headers=self._base_headers(),
@@ -87,13 +91,43 @@ class BiliClient:
             headers["Cookie"] = "; ".join(cookies)
         return headers
 
+    def _load_cached_buvid(self) -> bool:
+        if not self._buvid_cache or not self._buvid_cache.exists():
+            return False
+        try:
+            payload = json.loads(self._buvid_cache.read_text(encoding="utf-8"))
+            b3, b4 = payload.get("buvid3"), payload.get("buvid4")
+            if b3 and b4:
+                self._buvid = {"buvid3": str(b3), "buvid4": str(b4)}
+                return True
+        except Exception:
+            return False
+        return False
+
+    def _save_buvid(self) -> None:
+        if not self._buvid_cache or not self._buvid:
+            return
+        try:
+            self._buvid_cache.parent.mkdir(parents=True, exist_ok=True)
+            self._buvid_cache.write_text(
+                json.dumps(self._buvid, ensure_ascii=False), encoding="utf-8"
+            )
+        except Exception:
+            pass  # 缓存写不进去无关紧要
+
     def warmup(self) -> bool:
         """取匿名设备指纹（buvid3/buvid4），返回是否成功。
 
-        B 站搜索接口对没有设备 cookie 的请求直接返回 412，即使限速很低也一样。
+        两个原因需要它：
+        1. B 站搜索接口对没有设备 cookie 的请求直接 412，限速再低也一样
+        2. 每次进程换一个新设备会被视作"陌生设备 + 高频"，更容易被拦；
+           所以持久化到 buvid_cache，让多周采集看起来是同一台设备回流
+
         失败不致命：调用方可继续，只是被风控的概率更高。
         """
         if self._buvid:
+            return True
+        if self._load_cached_buvid():
             return True
         try:
             response = self._client.get(
@@ -103,6 +137,7 @@ class BiliClient:
             b3, b4 = data.get("b_3"), data.get("b_4")
             if b3 and b4:
                 self._buvid = {"buvid3": str(b3), "buvid4": str(b4)}
+                self._save_buvid()
                 return True
         except Exception:  # 网络或解析失败都退化为匿名请求
             return False

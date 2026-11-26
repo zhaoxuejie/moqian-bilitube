@@ -7,6 +7,7 @@
     powershell -File scripts/update.ps1 -Push                  # 跑完提交数据并推 main（不部署）
     powershell -File scripts/update.ps1 -Deploy                # 提交 + 推 main + 推 release（部署）
     powershell -File scripts/update.ps1 -Deploy -Tag v0.3.0    # 顺带打 tag
+    powershell -File scripts/update.ps1 -Push -Resume          # 被风控打断后续跑（跳过已抓的页）
 
   为什么分两层：
     Cloudflare 的生产分支是 release，不是 main。
@@ -22,6 +23,7 @@ param(
     [switch]$Build,
     [switch]$Push,
     [switch]$Deploy,
+    [switch]$Resume,
     [string]$Tag
 )
 
@@ -34,6 +36,8 @@ if (-not (Test-Path -LiteralPath $python)) { $python = 'python' }
 
 $pipelineArgs = @('-m', 'bilitube', 'update', '--max-pages', $MaxPages)
 if ($SkipCards) { $pipelineArgs += '--skip-cards' }
+# -Resume：沿用断点状态，跳过已抓完的页（被风控打断后续跑用）
+if ($Resume) { $pipelineArgs += '--resume' }
 
 Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] 开始增量更新（max-pages=$MaxPages）"
 & $python @pipelineArgs

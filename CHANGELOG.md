@@ -12,6 +12,10 @@
 - 品牌与设计资产文档 `docs/brand/`：品牌定位与语气、设计令牌、组件规格、物料清单
 - Logo 独立物料与 favicon 套件 `docs/assets/brand/logo/`
 - 设计探索归档 `docs/assets/brand/previews/`，原型源码 `previews/sage/` 纳入版本管理
+- 设备指纹持久化：`warmup()` 优先读 `data/.buvid.json`，取不到才请求并写回，
+  让多周采集看起来是同一台设备回流（ADR-023）
+- `scripts/update.ps1 -Resume`：透传 `--resume`，被风控打断后从断点续跑，
+  不重复请求已完成的页
 
 ### Changed
 
