@@ -40,3 +40,7 @@ previews/sage/dist/*.png
 # 真实配方不入库：关键词、词表、权重、prompt 都是调出来的，只留在本地/私有仓。
 # 公开仓库保留 presets/example 作为骨架。
 /presets/ai-video/
+# Remotion 视频工程的依赖与渲染产物（源码与素材在 content/bilibili-60s 分支）
+# 在 main 上不存在 video/，但切分支后残留的目录不应被误提交
+/video/node_modules/
+/video/out/
