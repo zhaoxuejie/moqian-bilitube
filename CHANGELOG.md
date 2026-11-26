@@ -16,6 +16,9 @@
   让多周采集看起来是同一台设备回流（ADR-023）
 - `scripts/update.ps1 -Resume`：透传 `--resume`，被风控打断后从断点续跑，
   不重复请求已完成的页
+- `update --skip-collect`（脚本参数 `-SkipCollect`）：跳过采集只处理已入库数据，
+  搜索接口被限流时也能补齐、过滤、评分、出卡片并发版
+- 采集容错：单页风控不再终止整轮，连续 3 页失败才中止（`RISK_ABORT_AFTER`）
 
 ### Changed
 

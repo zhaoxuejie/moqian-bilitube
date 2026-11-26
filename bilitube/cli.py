@@ -114,6 +114,11 @@ def build_parser() -> argparse.ArgumentParser:
     update_cmd.add_argument("--limit-cards", type=int, default=None, help="本次最多生成多少张卡片")
     update_cmd.add_argument("--skip-cards", action="store_true", help="跳过卡片生成")
     update_cmd.add_argument(
+        "--skip-collect",
+        action="store_true",
+        help="跳过采集，只处理已入库的数据（搜索接口被限流时用）",
+    )
+    update_cmd.add_argument(
         "--out", type=Path, default=Path("web/public/data"), help="导出目录"
     )
 
@@ -294,20 +299,23 @@ def _run_update(args: argparse.Namespace, config: Config, logger) -> int:
     client = _make_client(config, logger)
 
     try:
-        search_report = collect_search(
-            client,
-            conn,
-            list(preset.keywords),
-            orders=orders,
-            max_pages=args.max_pages,
-            report_dir=report_dir,
-            fresh=not args.resume,
-        )
-        steps.append({"step": "search", **search_report.as_dict()})
-        logger.info("① 采集：%s", summarize(search_report))
-        if search_report.aborted:
-            logger.error("触发风控，本次更新中止（已采部分已落库，稍后重跑即可续上）")
-            return EXIT_PARTIAL
+        if args.skip_collect:
+            logger.info("① 采集：按参数跳过，直接处理已入库的数据")
+        else:
+            search_report = collect_search(
+                client,
+                conn,
+                list(preset.keywords),
+                orders=orders,
+                max_pages=args.max_pages,
+                report_dir=report_dir,
+                fresh=not args.resume,
+            )
+            steps.append({"step": "search", **search_report.as_dict()})
+            logger.info("① 采集：%s", summarize(search_report))
+            if search_report.aborted:
+                logger.error("触发风控，本次更新中止（已采部分已落库，稍后重跑即可续上）")
+                return EXIT_PARTIAL
 
         enrich_report = collect_enrich(
             client, conn, limit=args.limit_enrich, batch_size=200, report_dir=report_dir

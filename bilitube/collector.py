@@ -29,6 +29,9 @@ from .http import BiliApiError
 
 LOGGER = logging.getLogger("bilitube")
 
+# 连续多少页风控才整体中止：单页 412 常是几十秒的局部限流，不该终止整轮
+RISK_ABORT_AFTER = 3
+
 TAG_PATTERN = re.compile(r"<[^>]+>")
 
 
@@ -166,6 +169,8 @@ def collect_search(
     """
     report = CollectReport(keywords=len(keywords), orders=",".join(orders))
 
+    consecutive_risk = 0
+
     for keyword in keywords:
         if report.aborted:
             break
@@ -191,8 +196,13 @@ def collect_search(
                     report.failed_pages.append(
                         {"keyword": keyword, "order": order, "page": page, "error": str(exc)}
                     )
-                    # 风控类失败立即整体中止，避免继续撞墙把 IP 打进更深的冷却
-                    report.aborted = exc.retryable
+                    # 单页风控不终止整轮（搜索接口的限流经常是单页级别、几十秒就恢复），
+                    # 连续 RISK_ABORT_AFTER 页都失败才中止，避免把 IP 打进更深冷却
+                    if exc.retryable:
+                        consecutive_risk += 1
+                        if consecutive_risk >= RISK_ABORT_AFTER:
+                            report.aborted = True
+                            break
                     break
 
                 records = [
@@ -214,6 +224,7 @@ def collect_search(
 
                 set_crawl_state(conn, key, STATE_DONE)
                 report.pages_done += 1
+                consecutive_risk = 0
 
                 if len(items) < page_size:
                     break

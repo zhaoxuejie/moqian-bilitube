@@ -8,6 +8,7 @@
     powershell -File scripts/update.ps1 -Deploy                # 提交 + 推 main + 推 release（部署）
     powershell -File scripts/update.ps1 -Deploy -Tag v0.3.0    # 顺带打 tag
     powershell -File scripts/update.ps1 -Push -Resume          # 被风控打断后续跑（跳过已抓的页）
+    powershell -File scripts/update.ps1 -Deploy -SkipCollect   # 搜索接口被限时，先处理已有数据并发版
 
   为什么分两层：
     Cloudflare 的生产分支是 release，不是 main。
@@ -24,6 +25,7 @@ param(
     [switch]$Push,
     [switch]$Deploy,
     [switch]$Resume,
+    [switch]$SkipCollect,
     [string]$Tag
 )
 
@@ -38,6 +40,8 @@ $pipelineArgs = @('-m', 'bilitube', 'update', '--max-pages', $MaxPages)
 if ($SkipCards) { $pipelineArgs += '--skip-cards' }
 # -Resume：沿用断点状态，跳过已抓完的页（被风控打断后续跑用）
 if ($Resume) { $pipelineArgs += '--resume' }
+# -SkipCollect：跳过采集，只处理已入库的数据（搜索接口被限流时用）
+if ($SkipCollect) { $pipelineArgs += '--skip-collect' }
 
 Write-Host "[$(Get-Date -Format 'yyyy-MM-dd HH:mm')] 开始增量更新（max-pages=$MaxPages）"
 & $python @pipelineArgs
