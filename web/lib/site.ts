@@ -19,6 +19,11 @@ export const SITE = {
    * 从控制台 Workers & Pages → Web Analytics 拿到后填这里；留空则不注入脚本。
    */
   analyticsToken: "e6470f6add484559be3dac95f7d3c6d4",
+  /**
+   * 百度统计的站点 ID（`hm.js?` 后面那 32 位）。
+   * 只在正式域名（SITE.url 的主机名）上报，本地与预览环境不注入；留空则不注入脚本。
+   */
+  tongjiId: "7a66825363e707843ece1426ff15173a",
   contact: "", // 可选：公开邮箱，例如 "hi@example.com"
   updatedAt: "2026.11.05",
 };

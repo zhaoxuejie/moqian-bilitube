@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Analytics from "@/components/Analytics"
+import Tongji from "@/components/Tongji";
 import Logo from "@/components/Logo";
 import SocialLinks from "@/components/SocialLinks"
 import ThemeToggle from "@/components/ThemeToggle";
@@ -206,6 +207,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <Analytics />
+        <Tongji />
       </body>
     </html>
   );

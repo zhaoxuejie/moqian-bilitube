@@ -57,10 +57,32 @@ git push origin v0.3.1
 
 ## 访问统计
 
-用 **Cloudflare Web Analytics**：不种 cookie、不做跨站追踪、只记录聚合数据，
-与站点「不收集个人信息」的定位一致。
+两套并行，各管一段：
 
-### 开启步骤
+| 方案 | 用途 | cookie |
+| ---- | ---- | ------ |
+| **Cloudflare Web Analytics** | 无 cookie 的保底口径，对照「被插件拦掉多少」 | 不种 |
+| **百度统计** | 国内访问趋势、页面路径、来源 | 种 `Hm_lvt_*` / `HMACCOUNT` |
+
+### 百度统计
+
+站点 ID 填 `web/lib/site.ts` 的 `tongjiId`（`hm.js?` 后面那 32 位），留空则不注入。
+
+`web/components/Tongji.tsx` 有两个刻意的设计，改它之前先看懂：
+
+1. **只认正式域名**：`location.hostname` 命中 `SITE.url` 的主机（含裸域）才注入脚本。
+   本机 dev、`out/` 本地预览、`*.pages.dev` 预览都不上报，避免污染报表。
+   代价是百度后台的「代码安装检查」**必须等发版后才会点亮**，本地永远显示未检测到。
+2. **手动补 PV**：App Router 是客户端跳转，`hm.js` 只自动记整页加载那一次。
+   站内从首页点进详情页不补 `_trackPageview` 就会全部漏掉，所以 `Tongji` 用 `usePathname`
+   监听路径变化，首次跳过、之后每条路径补一次。
+
+本期只做 PV/UV，**没埋自定义事件**（`_trackEvent`）。要加事件时在组件里调用
+`window._hmt.push(["_trackEvent", 分类, 动作, 标签])`，同时更新隐私页说明。
+
+### Cloudflare Web Analytics
+
+#### 开启步骤
 
 1. 控制台 → **Workers & Pages → Web Analytics → Add a site**
 2. Hostname 填 `www.51bilitube.com`
@@ -68,7 +90,7 @@ git push origin v0.3.1
    手动插入能确定生效，也避免和自动注入重复计数
 4. 复制 snippet 里的 token（32 位十六进制）
 
-### 填到哪
+#### 填到哪
 
 `web/lib/site.ts` 的 `analyticsToken` 字段，填完发版即可：
 

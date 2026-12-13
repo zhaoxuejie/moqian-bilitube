@@ -9,6 +9,19 @@
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Removed
+
+## [0.5.4] - 2026-12-13
+
+### Added
+
+- 接入百度统计（仅 PV/UV，不埋事件）：只认正式域名，站内客户端跳转手动补 `_trackPageview`
+- 详情页元信息行新增「看高清」入口：外链播放器封顶 360P（ADR-024），
+  用元信息行尾的一个按钮替代「让访客自己去官网找」
 - 品牌与设计资产文档 `docs/brand/`：品牌定位与语气、设计令牌、组件规格、物料清单
 - Logo 独立物料与 favicon 套件 `docs/assets/brand/logo/`
 - 设计探索归档 `docs/assets/brand/previews/`，原型源码 `previews/sage/` 纳入版本管理
@@ -19,12 +32,6 @@
 - `update --skip-collect`（脚本参数 `-SkipCollect`）：跳过采集只处理已入库数据，
   搜索接口被限流时也能补齐、过滤、评分、出卡片并发版
 - 采集容错：单页风控不再终止整轮，连续 3 页失败才中止（`RISK_ABORT_AFTER`）
-
-### Changed
-
-### Fixed
-
-### Removed
 
 ## [0.5.3] - 2026-11-10
 

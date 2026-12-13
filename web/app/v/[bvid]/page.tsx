@@ -150,6 +150,15 @@ export default async function VideoPage({ params }: { params: Promise<{ bvid: st
         <span>{formatCount(video.view)} 播放</span>
         <span className="sep" />
         <span>{formatCount(video.danmaku)} 弹幕</span>
+        <a
+          className="btn-hd"
+          href={`https://www.bilibili.com/video/${video.bvid}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          看高清
+          <ArrowIcon size={10} />
+        </a>
       </div>
 
       <div className="detail-body">
